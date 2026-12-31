@@ -1,0 +1,905 @@
+[
+  {
+    "layer_file": "patch.bin",
+    "tensor": "patch_s8",
+    "offset": 0,
+    "size": 589824,
+    "sha256": "0166190085df805171621c85c75bf329ef73ac204f067d5e75341cfa7677836f"
+  },
+  {
+    "layer_file": "patch.bin",
+    "tensor": "patch_params",
+    "offset": 589824,
+    "size": 3072,
+    "sha256": "ae115044ef6e6ca4f926680e1cf7a6be8d8126051f493b403d1d696e13c703da"
+  },
+  {
+    "layer_file": "patch.bin",
+    "tensor": "pos",
+    "offset": 592896,
+    "size": 1572864,
+    "sha256": "1ceb73d9f871cede0e728c628cac13cbf517a71c1dacb7068e88642b3b919fad"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "cf122ac7a78fad1c5c4b75409828335a3f848744ad0a34710f8472f6de8b1d40"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "c7e50ed74c0686ebbb93b4ca1e80a1e125916989f3e04cfd1666df2346794a9e"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "a4096ffce42c5be9411a48a38221b7b428ecb4e75af99331b59a82fcab84c534"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "477074f83b498035c1b99f2898a89054bdc3e0cb6b652f207a6fe0dc8c8f107f"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "dd1167aecd822b4d3d62e6cd1795868ae5b15f3f9e20e3e81105b561ade2d073"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "20128d250a364ca5ebef3489121172648354399c894f0d5185d7e91e3059fb52"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "f9207c2823118adc46440e72493363ee207b1bf4ee475910eab1e2c5a4bdcfcf"
+  },
+  {
+    "layer_file": "b00.bin",
+    "tensor": "block0.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "1e08b41a6b8f77199616c1495f201ee95171b20f0f017eaab8a13f64595f73a7"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "aa740579a36edea511d68238b426efa9cc4d1b5be16db483d04e19106f88f808"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "bbacf0bdc5bef2442df89952d5ff36c4dacc55b57aef1d96f66c981f6609a90f"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "67a8614052931e8eceaadf53b9c6dbc342288b9ca254a0dd2999eba35988e1d3"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "0a8317a9b0521c5963d3e9fa6bd5d7bf21e12ecb0805a14116bf742c2d54fb72"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "07f6ca0e4cdd99e02c39d287963e5a0c98337072ca9eaf565eac344bab105d07"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "4fd2d52081efb959fdd4d4dbf8615f64966aee3c83ea0f1e6e967af374e5acc4"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "754de1e894fb5714856aaecb9b503d0a0d7d7a3b785e04a9a2b98682b2f599a4"
+  },
+  {
+    "layer_file": "b01.bin",
+    "tensor": "block1.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "e8e4e8bba273e8bec1cc5d217cff1f84dc3e327babe75d98d56c9f8f56caf3e1"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "7b328a4ed20583fe9728c4169579bf94540b5379ad2459f1ccadb8834b167750"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "68774bd08f0de678afc6b7da8772d1b7f3088527f7304f155c1b4b5da5da0923"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "e8f8805b113f5de9ead11e8928f2c0575eb1a4ecf648f1328dcfc73d3671722d"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "467d9c30917c66647c5e53ff94131cf4b06dce708d270c42a7fa0507fa4dd386"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "4f1643e69b3fcd4049c6dfb46054d376ceadcc8c9b707bb167bc0a0e051bb55f"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "4771952692fcefa8c25fd3e83c560d2897e3279d68fad18e33a55e72abf64e8c"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "11b130f791f01e32263b06d368ce5b75c465d7f357d4f66426326fc8e3d540e7"
+  },
+  {
+    "layer_file": "b02.bin",
+    "tensor": "block2.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "cbf7273de30818b5500547c4c10bafb37968c3f4174c8086ee4a7de91331de85"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "feabe03f8672e5aecfeb85fc2a89adc8e7dda3cdf193520d9cd14ba98de21ae4"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "cc58f22144c249293168eb61c30709ff1595c8ee22e99ed99d4d3fa6286e841a"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "6dc1b10899d23b5ccbb86c6eb5e330df504cfb6371f7cfb6415086d316cc6690"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "b3fe73e78356d027ddba8d5ac0e9576457b61d44e0bf84a218f0668bdb7bafe2"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "4cce958829a4dc6695ecc326e2c31a4c8b3d270e8669c398160099495ac6bc1f"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "528e3380882bf167f7e15e00ca0e0ff673dad645cbdccb14f9d4adcc485c5ccd"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "d33c6402ab636d9506f9857b24c9be578e5a59ebabc8dc512747925216f56fee"
+  },
+  {
+    "layer_file": "b03.bin",
+    "tensor": "block3.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "83bf302fbe06500d75f0f99c0fe50a5e4fd427037bb97f29b8cb4a6bcdf89fd8"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "ab2bd88e2013ef535eba488e71e78464b8b9d3c3552ede19d0c5b82636ae3380"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "d32eae8c6170f9d6300d9d63482f93cd91b789e3979af37973db539a5651246d"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "f5f2ed790525ace0b0ebb24e3f6bc45531164102e54dac7883b8b5257611286e"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "011b9a9b6acbe8cfd1baf1342fb453982c027d1edb3d609ecc57762211e5c87b"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "39887ef312d41670ced2143e9b82252fc6d5737a6d1c0f1ea96f9fe83868459e"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "7b95470576b6aa461cfc7ecf69f59327ee1ada4370f54534cf72ee3aa69bc2bc"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "59ce621411e31ac84560d341513d6d0bc2929f6a1eaa0a6f1588d61b0a39ea32"
+  },
+  {
+    "layer_file": "b04.bin",
+    "tensor": "block4.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "85a6f9c1fdd435f7cbef93431bea97e6f6babeec9e7d1b42a6c33b67751aa0a9"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "ee96c91cb903219202979189d0f21acdc1a00ed791775a29d32cf8f0418dff26"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "205887118a20b50b64e77ceba86afb0348f9a09763fa8dd9db4f34bbd85c4bbf"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "5ecbfc96f81742907131e8ed2417e3e50437f924d937354d0a8ced6110cdb991"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "88fb1034744f63555c07d4a9eb5473d002d27e73e68036d0d8f9020777199376"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "dfe7aafd7a283076c40490524fb6eddf119779e5f3471c1582a586eb481dc4d0"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "789957ba45784263485ae79983c6dbe9cc0bcce381d425a19596ad87684fa565"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "95d8bc53fc4142f49f0e354cb7530247f1b6771ce7106852718876060ad545df"
+  },
+  {
+    "layer_file": "b05.bin",
+    "tensor": "block5.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "f954a230e668da9ca2a14e9f2c2df696bebb93452bc255ba6d4a5ca2e24191ae"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "2fd93b04354d2308154642c68dfbeb0e0c035a3557f80a7eaa2c1d4f5da689c3"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "5a83490fa6631b77fa9057e27f2fddfcb6e57c4712e077a63d9f2a7d2683131c"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "f303d4678508ced15b5df110c90147ec901c9563df250399da60d465954f15ef"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "9d0810b60e198e027a205a38182f82de1309fae08ce7ce7a9b4900f63b917aba"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "e1d9f141f6292188928e304b7da9901a8233499b4054f3a9b675d9053350a810"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "79aba0e52d9408a09e42d1f1188fb460f8d3067b78c1d6b82d5f5811517978e8"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "2f80430e1edf04dc65ec771467398a01d1688b67d2ef15f022791ea2501d588e"
+  },
+  {
+    "layer_file": "b06.bin",
+    "tensor": "block6.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "7a86eef6be162b143dbf99764d0622ca443c27b705a88c01208c9a0f20fa5c6f"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "515a1ac94c1c8763538f4831d2f17e0e6d56ef9c268b1a8a59f635f7295e0962"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "8de895fa2f65faeb1bb5b45b58de8c5f1d16b5ec437365ad67a7695b502a4f41"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "9f59004e7dc29b390c0c3e648f31e2c2a435fd233bf7582d67c03811622c792c"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "86b934af4dc82d69735fadf2a8cde480a09f95e26d1f7a053d252058861f0e47"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "5a0547e9b1b913a5c3619129ecfdbf43d870c3abe339dcba39e993a44d040fb6"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "9a29feb6fb5ab9d38f340eb2f855f11aaa0e06f9e198d601b7105ebed1798b39"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "cf78615a25c96febb5019a0aafd754bb35949b8097b0a6208913e864c33a7bc6"
+  },
+  {
+    "layer_file": "b07.bin",
+    "tensor": "block7.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "a574bd11e15570d1df95a07919604e8a06c3279e41e4993cb1195ce9127ad03a"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "b36a6657cd7e534325d2ad36f547618afe681d6d4e14fbe732a5767d2ecaa2f0"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "3056ca17d1f14520cf0d0d7463b6bc16b9465e7b080e7354ec87af4b902e46ac"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "ca862bb603f1d5968978584704c5d42a631c409359515141d5a8a8f23140cfd8"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "6c54cfd0bcce2071d182e38389eb9012c7a27f74933036f5c0e7be615d5da484"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "3faeaa6a0a34812e5a6f50f199a3a6288a0da9b2df72412880b73cf15d096e81"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "8fe885bad49dced94714df94e464b0d424eb497e1179e94bde6d662e1b15d6a9"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "343b7a056bf004c29563e9f77aab47af4fa3fdb2a62f026ef7ad5140ce318b8c"
+  },
+  {
+    "layer_file": "b08.bin",
+    "tensor": "block8.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "f7e2b06f45d9569b6bdc4f087d47d93859e862ea76b34fdef06553151d218b9d"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "6f92ac83bbfcbc5e7fd272c495bd94483ca97e2ea2552250a7510c25d9d3c94c"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "a23a6db3989489a514e7b94cfa0667f6c145c1b3d805602b5e4776b4c98ea5dd"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "1ed03db23ef69d1e6f60ed1e48e707d36ec227620ffa0b0998b66b35166ddb10"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "3c285aaf02bd37bc7774e2e7b2a96af573dfe66651ae683a6388615561759b11"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "0bb0ae00e98e455c20c094703281abb893f6b9fe28a1977b5625dc1c75acc101"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "9bec30f4f8b6c6f34f3fc0fcc25366a6aaaad408415471f67827d24c91b903e2"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "674b8eb99a35220eab22c9d2d87cb0dff29e08fe2a444f77424ad54336a4f30c"
+  },
+  {
+    "layer_file": "b09.bin",
+    "tensor": "block9.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "d662687d26479b0f5df53211b30aef22c6e958e20520016f6814716948e67247"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "f12b6626c468696bf8f4f8aaac195a1b5f7aea823fd9ab17050c311c06723679"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "835a0adbdf718d53efe1e58431ef39a4de3d3c94ab7824ff9416484edd5010b3"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "6d68de5696923bb62bf6ce8bba487042da90bc482279945914be4c1b02c1fee7"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "abcb3747d52a764262c2d7d72fabdfe884bebebd804a23db0d53615bb0eb4be5"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "53421a026aa2a56527770cc6138df5603089aadee933cd28dbd57fc8c4a38504"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "b0af43249a5bf1ff276e864a08ef57ff7423b68b0f1d13361e3c4012d1064d20"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "a75546a0910c83140877038b1a1e67d8734bd00c78b70288183d2cd0ccccbf50"
+  },
+  {
+    "layer_file": "b10.bin",
+    "tensor": "block10.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "1e25dbfa383ef88c6b9af5c6aa2c45fee0b2d5e823665a0a60b67f9f594a95b7"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.ln1",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.qkv_s8",
+    "offset": 3072,
+    "size": 1769472,
+    "sha256": "d7a111be42ab7a73e267806d7bb50e1825028d1b10b23db47e3324e863e730ef"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.qkv_params",
+    "offset": 1772544,
+    "size": 9216,
+    "sha256": "d8ddb09a707f3e3b250e536ca2cf9a86ce2627b73b2a046779e1d8046f8a71be"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.out_s8",
+    "offset": 1781760,
+    "size": 589824,
+    "sha256": "46f10d7d39c50cb1918a133ad592c62660b7870ee8ea14d6489cdce09c00f142"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.out_params",
+    "offset": 2371584,
+    "size": 3072,
+    "sha256": "59024b86d92c383482c49795c7290cc40349c8141b368d6d6d4563fa5bd1807d"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.ln2",
+    "offset": 2374656,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.fc1_s8",
+    "offset": 2377728,
+    "size": 2359296,
+    "sha256": "0061c57734d4e8d511cfc499a998e5e5f28dd4c26225bf7cc58e69583232f44a"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.fc1_params",
+    "offset": 4737024,
+    "size": 12288,
+    "sha256": "e1b564e8c00dcd2e80b3e8fe999d7690cba5e725ea7c3e1d909ab68d9de56696"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.fc2_s8",
+    "offset": 4749312,
+    "size": 2359296,
+    "sha256": "ec582e0656bf705b344d397f71c5dc6768e624f6b6a9aec4b0b4a409a7e64508"
+  },
+  {
+    "layer_file": "b11.bin",
+    "tensor": "block11.fc2_params",
+    "offset": 7108608,
+    "size": 3072,
+    "sha256": "1347423fa7987d54fecf08fec72bbf0f77e496932e450c7c77d2404c26cba881"
+  },
+  {
+    "layer_file": "bridge.bin",
+    "tensor": "post",
+    "offset": 0,
+    "size": 3072,
+    "sha256": "0968475ce4d0117226a2b647c6a37789e1ff5dab9c07396cc89f833260fc882e"
+  },
+  {
+    "layer_file": "bridge.bin",
+    "tensor": "ln",
+    "offset": 3072,
+    "size": 49152,
+    "sha256": "2e665c30e7b8277687d9f2955598568605b06b1b996f782e47a6dc721922ef9d"
+  },
+  {
+    "layer_file": "bridge.bin",
+    "tensor": "bridge.fc1_s8",
+    "offset": 52224,
+    "size": 18874368,
+    "sha256": "23110e5dc723a83f58cb5d34b6ac7be60765bbf14629ddb9acdb451ba69193e4"
+  },
+  {
+    "layer_file": "bridge.bin",
+    "tensor": "bridge.fc1_params",
+    "offset": 18926592,
+    "size": 6144,
+    "sha256": "b64ae68fb67bac90f1d6eb9af728f629c9929a9d9c00a0ca7aa559d7238b3e25"
+  },
+  {
+    "layer_file": "bridge.bin",
+    "tensor": "bridge.fc2_s8",
+    "offset": 18932736,
+    "size": 2359296,
+    "sha256": "6835be2d5f2a8af7db134cb74714c79209dd39d8fe8e59b5fa857aa9fa8a52dc"
+  },
+  {
+    "layer_file": "bridge.bin",
+    "tensor": "bridge.fc2_params",
+    "offset": 21292032,
+    "size": 6144,
+    "sha256": "cc878216c516bd75aab8965565b73de652f477b6022fe62c3ca7c62ae048f7e6"
+  }
+]

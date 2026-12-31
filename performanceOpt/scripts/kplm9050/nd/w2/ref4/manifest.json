@@ -1,0 +1,34 @@
+{
+  "banks.bin": {
+    "sha256": "bdfdd04f299620e991da7ccfe7ea29f40ffb8a8c3e1dee05e2deb94675399e5e",
+    "bytes": 429391872
+  },
+  "dec.omc": {
+    "bytes": 80740198,
+    "sha256": "aaef5f5dbfbd49f8e7109602b109b8749ae28471a0f2050e8d37854312ae2ee0",
+    "template": "pick4",
+    "template_sha256": "ca2a2f4de05236e23bdc4a69ee3352d212ceeb35c9add9f26e64ccb313206b8d",
+    "replaced_spans": 114
+  },
+  "trace.omc": {
+    "bytes": 80741291,
+    "sha256": "82f9dc0e16be5c9842b4477ee4532500f86d88cf4aca5abadfb6d3adb6931d3f",
+    "template": "picktrace",
+    "template_sha256": "c5ece2ee48c848f31ab8fe9608464fbb1e5a7dd526c7051f41234e792fc3d5b8",
+    "replaced_spans": 114
+  },
+  "pf6.omc": {
+    "bytes": 13849467,
+    "sha256": "5d0a3a5df4cbf3a0b1c75446758ef06bf018d48a0120ad43fd8a8d9ff745938b",
+    "template": "opt6",
+    "template_sha256": "000d88e7047e7deaaf3608a41275e79e05b6592adb793ce139eb1dac939df24a",
+    "replaced_spans": 112
+  },
+  "pf14.omc": {
+    "bytes": 13876179,
+    "sha256": "3f509dbabe743a839b930be3f5b2583380b859b01f19e9d2a6b885a46eee8079",
+    "template": "opt14",
+    "template_sha256": "b85cdc1c896c3a0463305cf9663f4af9aabe94fafd57634caa0e600f9f32c0ad",
+    "replaced_spans": 112
+  }
+}

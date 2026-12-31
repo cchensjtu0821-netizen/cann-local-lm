@@ -1,5 +1,13 @@
 # cann-local-lm
 
+## 麒麟 9050 NCH-1B · 内部复现入口
+
+**[从这里开始完整复现](KIRIN9050.md)** · [下载手机包及实验附件](https://github.com/cchensjtu0821-netizen/cann-local-lm/releases/tag/kirin9050-nch1b-20261231-v1) · [验收记录](reproduce/kirin9050/VALIDATION.md) · [W2 源码](performanceOpt/scripts/kplm9050/nd/w2) · [正式版全部结果](performanceOpt/scripts/kplm9050/nd/w2/vn/RESULTS.md)
+
+固定标签 `kirin9050-nch1b-20261231-v1`。默认手机包 `kirin9050_all_npu.zip`，视觉 W8A8、28 层语言主干对称 W2A8、全词表输出头 W4A8。单请求长测文本 134.34、图文 147.82 tokens/s。随机权重用于路径和性能验证。先看复现手册第 1 至 3 节，历史 W4A16、W4A8、CPU ViT 和全 W2 诊断记录仅供对照。
+
+---
+
 简体中文 | [English](README_en.md)
 
 ## 🔥 最新动态

@@ -1,0 +1,369 @@
+{
+  "weight_matrices": 51,
+  "weight_codes": 106758144,
+  "packed_bytes": 110850112,
+  "sha256": {
+    "vit.f32": "4533aa9e0ef455110b5954ff3390507ad8537c5e192e204547e131d87a3467f0",
+    "pixels.f32": "f2d90eebd87b7b3f3b941ba9ed42401358616bc703d28d669727829d942921cd",
+    "vit8.bin": "cdccc2302d9ba117ae6872ead1362410a436f89cbd9fab1438d7bd3f3125a56e"
+  },
+  "matrices": [
+    {
+      "name": "patch",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 64,
+      "relative_l2": 0.00768421557327363
+    },
+    {
+      "name": "block0.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 3754048,
+      "relative_l2": 0.007669046306297818
+    },
+    {
+      "name": "block0.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 5541952,
+      "relative_l2": 0.007686198551699884
+    },
+    {
+      "name": "block0.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 6137920,
+      "relative_l2": 0.0076881236560754716
+    },
+    {
+      "name": "block0.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 8521792,
+      "relative_l2": 0.008497649104979934
+    },
+    {
+      "name": "block1.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 10899520,
+      "relative_l2": 0.0076812977828672495
+    },
+    {
+      "name": "block1.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 12687424,
+      "relative_l2": 0.007678450874847853
+    },
+    {
+      "name": "block1.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 13283392,
+      "relative_l2": 0.007655428642758689
+    },
+    {
+      "name": "block1.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 15667264,
+      "relative_l2": 0.008504369425797537
+    },
+    {
+      "name": "block2.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 18044992,
+      "relative_l2": 0.007664878779238394
+    },
+    {
+      "name": "block2.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 19832896,
+      "relative_l2": 0.007698380664361444
+    },
+    {
+      "name": "block2.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 20428864,
+      "relative_l2": 0.0076816812149572925
+    },
+    {
+      "name": "block2.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 22812736,
+      "relative_l2": 0.008493721110267204
+    },
+    {
+      "name": "block3.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 25190464,
+      "relative_l2": 0.007649989477279949
+    },
+    {
+      "name": "block3.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 26978368,
+      "relative_l2": 0.007672622426680286
+    },
+    {
+      "name": "block3.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 27574336,
+      "relative_l2": 0.007669576048786434
+    },
+    {
+      "name": "block3.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 29958208,
+      "relative_l2": 0.008534904779949313
+    },
+    {
+      "name": "block4.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 32335936,
+      "relative_l2": 0.00767189290579224
+    },
+    {
+      "name": "block4.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 34123840,
+      "relative_l2": 0.0076691595778322205
+    },
+    {
+      "name": "block4.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 34719808,
+      "relative_l2": 0.00766896063821241
+    },
+    {
+      "name": "block4.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 37103680,
+      "relative_l2": 0.00852378041231275
+    },
+    {
+      "name": "block5.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 39481408,
+      "relative_l2": 0.00767052022559564
+    },
+    {
+      "name": "block5.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 41269312,
+      "relative_l2": 0.007719232508085357
+    },
+    {
+      "name": "block5.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 41865280,
+      "relative_l2": 0.007687473882464565
+    },
+    {
+      "name": "block5.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 44249152,
+      "relative_l2": 0.008514952538249099
+    },
+    {
+      "name": "block6.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 46626880,
+      "relative_l2": 0.007654775457133885
+    },
+    {
+      "name": "block6.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 48414784,
+      "relative_l2": 0.0076766202964803675
+    },
+    {
+      "name": "block6.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 49010752,
+      "relative_l2": 0.0076754248092725606
+    },
+    {
+      "name": "block6.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 51394624,
+      "relative_l2": 0.008522121669082484
+    },
+    {
+      "name": "block7.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 53772352,
+      "relative_l2": 0.007666124388086526
+    },
+    {
+      "name": "block7.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 55560256,
+      "relative_l2": 0.0076466038353356575
+    },
+    {
+      "name": "block7.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 56156224,
+      "relative_l2": 0.007704860770988895
+    },
+    {
+      "name": "block7.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 58540096,
+      "relative_l2": 0.008516091460764218
+    },
+    {
+      "name": "block8.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 60917824,
+      "relative_l2": 0.007664182675275309
+    },
+    {
+      "name": "block8.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 62705728,
+      "relative_l2": 0.007663100980121494
+    },
+    {
+      "name": "block8.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 63301696,
+      "relative_l2": 0.0076508182229804945
+    },
+    {
+      "name": "block8.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 65685568,
+      "relative_l2": 0.0085413609615803
+    },
+    {
+      "name": "block9.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 68063296,
+      "relative_l2": 0.007675817846675396
+    },
+    {
+      "name": "block9.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 69851200,
+      "relative_l2": 0.007664041890779248
+    },
+    {
+      "name": "block9.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 70447168,
+      "relative_l2": 0.007677216774649415
+    },
+    {
+      "name": "block9.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 72831040,
+      "relative_l2": 0.008512356478293969
+    },
+    {
+      "name": "block10.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 75208768,
+      "relative_l2": 0.007684538557642256
+    },
+    {
+      "name": "block10.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 76996672,
+      "relative_l2": 0.007706485917696105
+    },
+    {
+      "name": "block10.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 77592640,
+      "relative_l2": 0.007671285129032208
+    },
+    {
+      "name": "block10.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 79976512,
+      "relative_l2": 0.008491652771356804
+    },
+    {
+      "name": "block11.qkv",
+      "k": 768,
+      "n": 2304,
+      "weight_offset": 82354240,
+      "relative_l2": 0.0076439446735579114
+    },
+    {
+      "name": "block11.out",
+      "k": 768,
+      "n": 768,
+      "weight_offset": 84142144,
+      "relative_l2": 0.007660808245185709
+    },
+    {
+      "name": "block11.fc1",
+      "k": 768,
+      "n": 3072,
+      "weight_offset": 84738112,
+      "relative_l2": 0.007670684347796358
+    },
+    {
+      "name": "block11.fc2",
+      "k": 3072,
+      "n": 768,
+      "weight_offset": 87121984,
+      "relative_l2": 0.008501669220645259
+    },
+    {
+      "name": "bridge.fc1",
+      "k": 12288,
+      "n": 1536,
+      "weight_offset": 89591872,
+      "relative_l2": 0.009291911945447632
+    },
+    {
+      "name": "bridge.fc2",
+      "k": 1536,
+      "n": 1536,
+      "weight_offset": 108478528,
+      "relative_l2": 0.00809565426735351
+    }
+  ]
+}

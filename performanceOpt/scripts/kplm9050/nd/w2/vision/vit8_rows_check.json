@@ -1,0 +1,10 @@
+{
+  "matrices": 51,
+  "rows": 153,
+  "activation_codes": 237312,
+  "exact_int32_dots": 260352,
+  "exact_fp32_projection_elements": 260352,
+  "identical_timed_features": true,
+  "trace_sha256": "65df473dec8eb0e23054ce314b28574a452f46a52e9e26d1686033b81d88230d",
+  "features_sha256": "f6619c94a91fcda66dc426f6ed2dd898337e1c66458a1372bf0b4c06eb23d5f9"
+}

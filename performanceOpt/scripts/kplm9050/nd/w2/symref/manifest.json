@@ -1,0 +1,38 @@
+{
+  "banks.bin": {
+    "bytes": 429391872,
+    "sha256": "9464a15d83d8cd906c1b8d98a6f7b9814a1401d764ae2761b6ab8d6f2cddb8b3"
+  },
+  "dec.omc": {
+    "bytes": 80740198,
+    "sha256": "ed47eabf9c155327388e516370d7faa1e041fe32c2c8d47c0e693239d92e7959",
+    "template": "pick4",
+    "template_sha256": "ca2a2f4de05236e23bdc4a69ee3352d212ceeb35c9add9f26e64ccb313206b8d",
+    "changed_scales": 112,
+    "original_W4_head_bytes": 66908160
+  },
+  "trace.omc": {
+    "bytes": 80741291,
+    "sha256": "cf05f44b37d79cb8419f8dab09e48b2aef5981a2a01e74a1fd6542583a7bb65b",
+    "template": "picktrace",
+    "template_sha256": "c5ece2ee48c848f31ab8fe9608464fbb1e5a7dd526c7051f41234e792fc3d5b8",
+    "changed_scales": 112,
+    "original_W4_head_bytes": 66908160
+  },
+  "pf6.omc": {
+    "bytes": 13849467,
+    "sha256": "579067b782ad19baadfa2ea1f7148d62b8b38b07caf69735d1173f5bdb956515",
+    "template": "opt6",
+    "template_sha256": "000d88e7047e7deaaf3608a41275e79e05b6592adb793ce139eb1dac939df24a",
+    "changed_scales": 112,
+    "original_W4_head_bytes": 0
+  },
+  "pf14.omc": {
+    "bytes": 13876179,
+    "sha256": "d4de28b8bea37748c44206bbb8e56d90b74b32b052ed378e952d2c2475823406",
+    "template": "opt14",
+    "template_sha256": "b85cdc1c896c3a0463305cf9663f4af9aabe94fafd57634caa0e600f9f32c0ad",
+    "changed_scales": 112,
+    "original_W4_head_bytes": 0
+  }
+}

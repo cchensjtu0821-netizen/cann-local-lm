@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "vocab_size": 84480,
+  "seed": 20261230,
+  "shared": true,
+  "parameters": 988639744,
+  "bytes": 1977379395,
+  "sha256": "f942d1df63d186bb900df9b3d21894e5b5c239da0ba747944c2870b3f3336824",
+  "rows": "0:84480, illustrative only, tokenizer mapping unavailable"
+}

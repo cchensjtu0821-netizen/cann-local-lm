@@ -1,0 +1,1 @@
+[{"op":"KplmW4Gemv","input_desc":[{"name":"x","param_type":"required","format":["ND"],"type":["fp16"]},{"name":"packed","param_type":"required","format":["ND"],"type":["int8"]},{"name":"scales","param_type":"required","format":["ND"],"type":["fp16"]}],"output_desc":[{"name":"y","param_type":"required","format":["ND"],"type":["fp16"]}]}]

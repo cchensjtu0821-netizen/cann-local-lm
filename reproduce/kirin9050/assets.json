@@ -1,0 +1,38 @@
+{
+  "repository": "cchensjtu0821-netizen/cann-local-lm",
+  "tag": "kirin9050-nch1b-20261231-v1",
+  "server_source": "38841087ec4f28fcc2e62074566448b97cf1b2a6",
+  "tree": "e516853b835ba72d21b8acd5323d27f256ec00cf",
+  "files": {
+    "kirin9050_all_npu.zip": {
+      "bytes": 694949456,
+      "sha256": "00b4f3bbc2c7d52ebb57572f837df195bb00d54ffe1654b686ecc8ca3c17bc34",
+      "purpose": "Default NPU vision, symmetric W2A8 body, W4A8 head, aheaddec"
+    },
+    "kirin9050_npu_evidence.zip": {
+      "bytes": 64223303,
+      "sha256": "402799e473bb2e7118211e2e83eadbddcb949559764532597415a0ee861c066b",
+      "purpose": "NPU measurements, audit inputs and scripts, local path removed"
+    },
+    "random_fp16.pth": {
+      "bytes": 1977379395,
+      "sha256": "93bcc1b5a8ee88eb8505d55621c098efd39cd8d103bd042958c07964a45dbed1",
+      "purpose": "Cropped synthetic FP16 language checkpoint, 84480 rows"
+    },
+    "kirin9050_w2_variants.zip": {
+      "bytes": 683994093,
+      "sha256": "6d2d7709ca0469aa487926908c18ce3c37569bbe0be88162b5550e98388ace66",
+      "purpose": "Packed graph variants, W2 and W4 controls, use restore_variants.py"
+    },
+    "kirin9050_w8_w2_w4_phone.zip": {
+      "bytes": 696804997,
+      "sha256": "ad86ea11eabc50291995cf8a055333d9507553c4492abe19597b87b155cd1198",
+      "purpose": "Earlier phone package with CPU SDOT ViT and symmetric W2A8"
+    },
+    "kirin9050_mixed_evidence.zip": {
+      "bytes": 47933869,
+      "sha256": "64b178856e39c22fc629d6b8d3d57f73f5d6da607cdc6b2cc27332913cef26bf",
+      "purpose": "Mixed precision audit, W2 vs W4 and references"
+    }
+  }
+}

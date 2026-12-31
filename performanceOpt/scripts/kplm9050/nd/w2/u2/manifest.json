@@ -1,0 +1,13 @@
+{
+  "banks.bin": {
+    "sha256": "c664abfc66c18415bc1198cdcdb76c937a77529148d2cb7f0c51329978ee0aac",
+    "bytes": 214695936
+  },
+  "trace.omc": {
+    "bytes": 48301477,
+    "sha256": "df49599e28f5e6219a214ae0ec20eda6cbdce947386fb75daa48c5b325b555e7",
+    "template": "w2atrace",
+    "template_sha256": "95a39a056dc8bf98c9ef28e848bcc2fa69db920a5b628879c643f978e1b8401a",
+    "replaced_spans": 114
+  }
+}
