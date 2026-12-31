@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Huawei Technologies Co., Ltd.
+# This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+# CANN Open Software License Agreement Version 2.0 (the "License").
+# Please refer to the License for details. You may not use this file except in compliance with the License.
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+# See LICENSE in the root of the software repository for the full text of the License.
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cann-local-lm-engine"
+dynamic = ["version"]
+description = "cann-local-lm engine Python bindings — ctypes passthrough over the C engine ABI"
+requires-python = ">=3.8"
+dependencies = []  # pure stdlib (ctypes) — zero runtime deps
+
+[project.scripts]
+cllm = "cann_local_lm.cli:main"
+
+[tool.setuptools.dynamic]
+# 版本由环境变量 CANN_LM_ENGINE_VERSION 提供（签名版=0.1.0+signed，未签名=0.1.0）
+version = {attr = "cann_local_lm.__version__"}
+
+[tool.setuptools]
+packages = ["cann_local_lm"]
+package-dir = {"cann_local_lm" = "../../cann_local_lm/engine/python/cann_local_lm"}
+
+[tool.setuptools.package-data]
+cann_local_lm = ["lib/*.so"]

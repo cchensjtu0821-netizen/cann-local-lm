@@ -1,0 +1,69 @@
+# export_llm_model — LLM 端到端（HF→epair→OM→NPU 出字）
+
+两模型（gemma4 / qwen3.5）端到端流水线：HuggingFace 模型 → epair（torch.export + GE 转换）→ OM（aclgrphBuildModel）→ NPU 出字（acl.mdl.execute）。顶层入口 `run_e2e_pipeline.sh` 串通三阶段。
+
+> 本目录为**开发者工具**，使用源码仓环境。用户面向的端到端用例见 [快速入门](../../../docs/zh/QUICKSTART.md)。
+>
+> 子目录：`cann_lm_cli_export/`（① CLI 导出）、`om_npu_verify/`（②③ OM 编译 + NPU 出字）。CPU 侧调试见 `../llm_models_run_on_cpu/`，单元测试见 `tests/python/llm_models/`。
+
+## 三阶段
+
+| 阶段 | 做什么 | 产物 |
+|---|---|---|
+| ① 导出 epair | `cann_lm_converter.py --mode prefill-decode`（torch.export + torchair GE 转换） | `prefill/decode_ep_json_with_ascend_ir.json` + `weight_info.json` + `weights_*.bin` |
+| ② OM 编译 | `cann_lm_compile` 加载 epair → GE Graph → `aclgrphBuildModel` | `prefill/prefill.om` + `decode/decode.om` |
+| ③ NPU 出字 | `run_<model>_gen.py` 用 acl 接口跑 OM（prefill+decode 逐 token） | 生成的文本 |
+
+## 在昇腾 A3 上验证量化模型
+
+以 Gemma 4 E2B 为例，已有 dopt 量化权重时，从本目录运行以下命令。将 `SOC_VERSION` 设为目标设备的 SoC 型号。
+
+```bash
+SOC_VERSION=Ascend910_9362 GE_EXTERNAL_WEIGHT=2 bash run_e2e_pipeline.sh \
+  --model-type gemma4 --hf-path /path/to/gemma-4-E2B-it \
+  --quant-path /path/to/dopt-output --output-dir /path/to/output
+```
+
+转换器读取权重位宽。A3 的 4 位权重使用 W4A16，8 位对称逐输出通道权重使用 W8A8。要从原模型运行 GPTQ，可把 `--quant-path` 换成 `--weight-bits 4` 或 `--weight-bits 8`。
+
+示例导出一张宽度为 64 的 prefill 图和一张宽度为 1 的 decode 图。复制 OM 到另一台 A3 时，请连同各自的 `weight/` 目录一起复制。验证脚本还需要导出目录中的 `host_weights_info.json` 和它引用的嵌入权重文件。
+
+## 前置检查（不跑全流程）
+
+```bash
+bash run_e2e_pipeline.sh --check-env --model-type gemma4 --hf-path "/path/to/gemma-4-E2B-it"
+```
+
+## 跑端到端
+
+```bash
+# gemma4
+bash run_e2e_pipeline.sh --model-type gemma4 --hf-path "/path/to/gemma-4-E2B-it" --prompt "Hello, my name is"
+
+# qwen3.5
+bash run_e2e_pipeline.sh --model-type qwen3_5 --hf-path "/path/to/Qwen3.5-0.8B" --prompt "Hello, my name is"
+
+# 跳过 ③（无 NPU，仅 ①②）
+bash run_e2e_pipeline.sh --model-type gemma4 --hf-path "/path/to/gemma-4-E2B-it" --skip-npu
+
+# 复用已有 epair，只跑 ②③
+bash run_e2e_pipeline.sh --model-type gemma4 --hf-path "/path/to/gemma-4-E2B-it" --skip-export --output-dir ./output/e2e_gemma4
+```
+
+> converter 后台运行可能在 GE finalize 处挂起（已知），脚本用后台+轮询+kill 绕过。
+
+## 成功标准
+
+- ①：`output/e2e_<model>/{prefill,decode}_ep_json_with_ascend_ir.json` + `weight_info.json` 存在
+- ②：`output/e2e_<model>/{prefill,decode}/*.om` 存在（编译末尾可能 `Aborted`，GE 库已知问题，OM 已保存不影响）
+- ③：runner 输出连贯文本（prefill 首字 logits 合理 + decode 逐 token 生成到 EOS）
+
+## 目录结构
+
+```
+export_llm_model/
+├── run_e2e_pipeline.sh        # 顶层 e2e 编排 (①→②③); --check-env 验前置
+├── cann_lm_cli_export/        # ① CLI 导出测试
+├── om_npu_verify/             # ②③ OM 编译 + NPU 出字
+└── output/                    # e2e 产物 (epair + OM, gitignore)
+```

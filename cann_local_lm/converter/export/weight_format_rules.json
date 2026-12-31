@@ -1,0 +1,14 @@
+{
+  "default": {"format": "ND"},
+  "rules": [
+    {
+      "name_pattern": "*_proj.weight",
+      "op_type": "MatMul",
+      "format": "NZ",
+      "block": 16,
+      "pad": true,
+      "pack": "nd2nz",
+      "enable": false
+    }
+  ]
+}

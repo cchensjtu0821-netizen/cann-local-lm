@@ -1,0 +1,15 @@
+/outputs
+/.ruff_cache/
+__pycache__/
+*.py[cod]
+*.omc
+*.om
+*.onnx
+*.bin
+*.safetensors
+*.pth
+*.pt
+*.run
+*.whl
+*.zip
+*.tar.gz

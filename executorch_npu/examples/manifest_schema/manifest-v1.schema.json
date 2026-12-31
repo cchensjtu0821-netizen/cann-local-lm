@@ -1,0 +1,863 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ascend.example/executorch_npu/manifest-v1.schema.json",
+  "$defs": {
+    "CommitRule": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "maximum": 9223372036854775807,
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "axis": {
+          "minimum": 0,
+          "title": "Axis",
+          "type": "integer"
+        },
+        "append": {
+          "title": "Append",
+          "type": "boolean"
+        },
+        "source_width": {
+          "exclusiveMinimum": 0,
+          "maximum": 9223372036854775807,
+          "title": "Source Width",
+          "type": "integer"
+        },
+        "dtype": {
+          "const": "bfloat16",
+          "default": "bfloat16",
+          "title": "Dtype",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "source",
+        "shape",
+        "axis",
+        "append",
+        "source_width"
+      ],
+      "title": "CommitRule",
+      "type": "object"
+    },
+    "DecodingConfig": {
+      "additionalProperties": false,
+      "description": "Chain and block widths, target states and method names embedded in the PTE.",
+      "properties": {
+        "structure": {
+          "const": "chain",
+          "title": "Structure",
+          "type": "string"
+        },
+        "provider": {
+          "const": "dflash",
+          "title": "Provider",
+          "type": "string"
+        },
+        "acceptance": {
+          "const": "greedy",
+          "default": "greedy",
+          "title": "Acceptance",
+          "type": "string"
+        },
+        "max_draft_tokens": {
+          "maximum": 1023,
+          "minimum": 1,
+          "title": "Max Draft Tokens",
+          "type": "integer"
+        },
+        "depth": {
+          "maximum": 1023,
+          "minimum": 1,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "children": {
+          "const": 1,
+          "title": "Children",
+          "type": "integer"
+        },
+        "verify_width": {
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Verify Width",
+          "type": "integer"
+        },
+        "block_size": {
+          "maximum": 1023,
+          "minimum": 1,
+          "title": "Block Size",
+          "type": "integer"
+        },
+        "mask_token_id": {
+          "minimum": 0,
+          "title": "Mask Token Id",
+          "type": "integer"
+        },
+        "feature_layers": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Feature Layers",
+          "type": "array"
+        },
+        "methods": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Methods",
+          "type": "object"
+        },
+        "commit_rules": {
+          "items": {
+            "$ref": "#/$defs/CommitRule"
+          },
+          "title": "Commit Rules",
+          "type": "array"
+        },
+        "package": {
+          "$ref": "#/$defs/PackageMetadata"
+        }
+      },
+      "required": [
+        "structure",
+        "provider",
+        "max_draft_tokens",
+        "depth",
+        "children",
+        "verify_width",
+        "block_size",
+        "mask_token_id",
+        "feature_layers"
+      ],
+      "title": "DecodingConfig",
+      "type": "object"
+    },
+    "FileConstantBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "binding_id": {
+          "description": "Unique identifier of the FileConstant binding.",
+          "minLength": 1,
+          "title": "Binding Id",
+          "type": "string"
+        },
+        "file_name": {
+          "description": "File name exposed to the OM and GE runtime.",
+          "minLength": 1,
+          "pattern": "^[^/\\\\]+$",
+          "title": "File Name",
+          "type": "string"
+        },
+        "weight_group_key": {
+          "description": "Key of the weight group that contains this binding.",
+          "pattern": "^ascend\\.weights\\.[0-9a-f]{64}$",
+          "title": "Weight Group Key",
+          "type": "string"
+        },
+        "offset": {
+          "description": "Byte offset of the binding within its weight group.",
+          "minimum": 0,
+          "multipleOf": 32,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "nbytes": {
+          "description": "Length of the bound byte range.",
+          "exclusiveMinimum": 0,
+          "title": "Nbytes",
+          "type": "integer"
+        },
+        "shape": {
+          "description": "Logical shape of the bound byte range.",
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "title": "Shape",
+          "type": "array"
+        },
+        "alias_of": {
+          "description": "Optional identifier of an existing binding that shares this byte range.",
+          "title": "Alias Of",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "binding_id",
+        "file_name",
+        "weight_group_key",
+        "offset",
+        "nbytes",
+        "shape"
+      ],
+      "title": "FileConstantBinding",
+      "type": "object"
+    },
+    "IoBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "et_arg_index": {
+          "description": "ExecuTorch argument index associated with this tensor.",
+          "minimum": 0,
+          "title": "Et Arg Index",
+          "type": "integer"
+        },
+        "direction": {
+          "description": "Tensor direction: ``input`` or ``output``.",
+          "enum": [
+            "input",
+            "output"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "ascend_name": {
+          "description": "Tensor name used by the Ascend graph.",
+          "minLength": 1,
+          "title": "Ascend Name",
+          "type": "string"
+        },
+        "dtype": {
+          "description": "Tensor data type.",
+          "enum": [
+            "bool",
+            "uint8",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "float16",
+            "bfloat16",
+            "float32",
+            "float64"
+          ],
+          "title": "Dtype",
+          "type": "string"
+        },
+        "shape": {
+          "description": "Tensor shape, using ``-1`` for a dynamic dimension.",
+          "items": {
+            "minimum": -1,
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "semantic_role": {
+          "description": "Runtime role: data, current state, or next state.",
+          "enum": [
+            "data",
+            "state_current",
+            "state_next"
+          ],
+          "title": "Semantic Role",
+          "type": "string"
+        },
+        "shape_range": {
+          "description": "Optional minimum and maximum values for each dynamic dimension.",
+          "title": "Shape Range",
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "et_arg_index",
+        "direction",
+        "ascend_name",
+        "dtype",
+        "shape",
+        "semantic_role"
+      ],
+      "title": "IoBinding",
+      "type": "object"
+    },
+    "IoContract": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "description": "Input tensor bindings.",
+          "items": {
+            "$ref": "#/$defs/IoBinding"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "outputs": {
+          "description": "Output tensor bindings.",
+          "items": {
+            "$ref": "#/$defs/IoBinding"
+          },
+          "title": "Outputs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inputs",
+        "outputs"
+      ],
+      "title": "IoContract",
+      "type": "object"
+    },
+    "MethodSignature": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/SignatureTensor"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/SignatureTensor"
+          },
+          "title": "Outputs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inputs",
+        "outputs"
+      ],
+      "title": "MethodSignature",
+      "type": "object"
+    },
+    "ModelArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "named_data_key": {
+          "description": "Key used to locate the OM in PTE named data.",
+          "minLength": 1,
+          "title": "Named Data Key",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 digest of the OM contents.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "nbytes": {
+          "description": "Logical size of the OM in bytes.",
+          "exclusiveMinimum": 0,
+          "title": "Nbytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "named_data_key",
+        "sha256",
+        "nbytes"
+      ],
+      "title": "ModelArtifact",
+      "type": "object"
+    },
+    "PackageMetadata": {
+      "additionalProperties": false,
+      "description": "Deployment properties shared by all delegate manifests in one PTE.",
+      "properties": {
+        "version": {
+          "const": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "soc": {
+          "minLength": 1,
+          "title": "Soc",
+          "type": "string"
+        },
+        "precision": {
+          "const": "bfloat16",
+          "title": "Precision",
+          "type": "string"
+        },
+        "model_type": {
+          "minLength": 1,
+          "title": "Model Type",
+          "type": "string"
+        },
+        "execution_abi": {
+          "const": "stateful",
+          "title": "Execution Abi",
+          "type": "string"
+        },
+        "prefill_min_length": {
+          "minimum": 1,
+          "title": "Prefill Min Length",
+          "type": "integer"
+        },
+        "max_seq_len": {
+          "minimum": 2,
+          "title": "Max Seq Len",
+          "type": "integer"
+        },
+        "capacity": {
+          "maximum": 1048576,
+          "minimum": 2,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "vocab_size": {
+          "minimum": 2,
+          "title": "Vocab Size",
+          "type": "integer"
+        },
+        "eos_ids": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Eos Ids",
+          "type": "array"
+        },
+        "window": {
+          "minimum": 0,
+          "title": "Window",
+          "type": "integer"
+        },
+        "checkpoint_files": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Checkpoint Files",
+          "type": "object"
+        },
+        "checkpoint_weights": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Checkpoint Weights",
+          "type": "object"
+        },
+        "method_signatures": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MethodSignature"
+          },
+          "title": "Method Signatures",
+          "type": "object"
+        },
+        "state_estimate": {
+          "$ref": "#/$defs/StateEstimate"
+        },
+        "validated_on_device": {
+          "default": false,
+          "title": "Validated On Device",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "version",
+        "target",
+        "soc",
+        "precision",
+        "model_type",
+        "execution_abi",
+        "prefill_min_length",
+        "max_seq_len",
+        "capacity",
+        "vocab_size",
+        "eos_ids",
+        "window"
+      ],
+      "title": "PackageMetadata",
+      "type": "object"
+    },
+    "RuntimeProtocol": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "AscendBackend",
+          "default": "AscendBackend",
+          "description": "Always ``AscendBackend``; identifies the backend protocol.",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "default": 1,
+          "description": "Runtime protocol version; currently ``1``.",
+          "title": "Version",
+          "type": "integer"
+        },
+        "artifact_abi": {
+          "default": 1,
+          "description": "Artifact ABI version. New DFlash exports use 2 and ordinary exports use 1.",
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Artifact Abi",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeProtocol",
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "artifact_abi"
+      ]
+    },
+    "SignatureTensor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "dtype": {
+          "title": "Dtype",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Shape",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "dtype",
+        "shape"
+      ],
+      "title": "SignatureTensor",
+      "type": "object"
+    },
+    "StateBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "state_id": {
+          "description": "Stable identifier of the runtime state.",
+          "minLength": 1,
+          "title": "State Id",
+          "type": "string"
+        },
+        "current_input_arg": {
+          "description": "Argument index of the tensor containing the current state.",
+          "minimum": 0,
+          "title": "Current Input Arg",
+          "type": "integer"
+        },
+        "next_output_arg": {
+          "description": "Argument index of the next state, or ``-1`` when it is not updated.",
+          "minimum": -1,
+          "title": "Next Output Arg",
+          "type": "integer"
+        },
+        "dtype": {
+          "description": "State tensor data type.",
+          "enum": [
+            "bool",
+            "uint8",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "float16",
+            "bfloat16",
+            "float32",
+            "float64"
+          ],
+          "title": "Dtype",
+          "type": "string"
+        },
+        "shape": {
+          "description": "State tensor shape.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "reset_policy": {
+          "description": "Policy controlling when the runtime resets this state.",
+          "enum": [
+            "on_prefill",
+            "explicit",
+            "never"
+          ],
+          "title": "Reset Policy",
+          "type": "string"
+        },
+        "reset_owner": {
+          "description": "Whether this delegate owns the reset operation for the state.",
+          "title": "Reset Owner",
+          "type": "boolean"
+        },
+        "host_visibility": {
+          "description": "Whether the state remains on device or is synchronized with the host.",
+          "enum": [
+            "device_only",
+            "synchronized"
+          ],
+          "title": "Host Visibility",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state_id",
+        "current_input_arg",
+        "next_output_arg",
+        "dtype",
+        "shape",
+        "reset_policy",
+        "reset_owner",
+        "host_visibility"
+      ],
+      "title": "StateBinding",
+      "type": "object"
+    },
+    "StateContract": {
+      "additionalProperties": false,
+      "properties": {
+        "bindings": {
+          "description": "State bindings; empty for a stateless delegate.",
+          "items": {
+            "$ref": "#/$defs/StateBinding"
+          },
+          "title": "Bindings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bindings"
+      ],
+      "title": "StateContract",
+      "type": "object"
+    },
+    "StateEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "committed_bytes": {
+          "minimum": 0,
+          "title": "Committed Bytes",
+          "type": "integer"
+        },
+        "scratch_bytes": {
+          "minimum": 0,
+          "title": "Scratch Bytes",
+          "type": "integer"
+        },
+        "auxiliary_bytes": {
+          "minimum": 0,
+          "title": "Auxiliary Bytes",
+          "type": "integer"
+        },
+        "double_buffered_device_bytes": {
+          "minimum": 0,
+          "title": "Double Buffered Device Bytes",
+          "type": "integer"
+        },
+        "excludes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excludes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "committed_bytes",
+        "scratch_bytes",
+        "auxiliary_bytes",
+        "double_buffered_device_bytes",
+        "excludes"
+      ],
+      "title": "StateEstimate",
+      "type": "object"
+    },
+    "WeightGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "weight_group_key": {
+          "description": "Key used to locate the weight group in PTD named data.",
+          "pattern": "^ascend\\.weights\\.[0-9a-f]{64}$",
+          "title": "Weight Group Key",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 digest of the weight-group contents.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "total_nbytes": {
+          "description": "Logical size of the weight group in bytes.",
+          "exclusiveMinimum": 0,
+          "title": "Total Nbytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "weight_group_key",
+        "sha256",
+        "total_nbytes"
+      ],
+      "title": "WeightGroup",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decoding": {
+      "description": "Optional contract for DFlash block drafting, verification and state commits.",
+      "$ref": "#/$defs/DecodingConfig"
+    },
+    "runtime_protocol": {
+      "$ref": "#/$defs/RuntimeProtocol",
+      "description": "Backend runtime protocol and artifact ABI compatibility information."
+    },
+    "method": {
+      "description": "ExecuTorch method name.",
+      "minLength": 1,
+      "title": "Method",
+      "type": "string"
+    },
+    "delegate_index": {
+      "description": "Index of this delegate within the ExecuTorch method.",
+      "minimum": 0,
+      "title": "Delegate Index",
+      "type": "integer"
+    },
+    "role": {
+      "description": "Delegate role: inference, prefill, or decode.",
+      "enum": [
+        "inference",
+        "prefill",
+        "decode"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "acl_soc_name": {
+      "description": "Validated device name used as both the GE target and runtime match.",
+      "minLength": 1,
+      "title": "Acl Soc Name",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelArtifact",
+      "description": "Metadata used to locate and verify the compiled OM."
+    },
+    "weight_groups": {
+      "description": "External weight groups referenced by this delegate.",
+      "items": {
+        "$ref": "#/$defs/WeightGroup"
+      },
+      "minItems": 1,
+      "title": "Weight Groups",
+      "type": "array"
+    },
+    "file_constant_bindings": {
+      "description": "FileConstant bindings into the external weight groups.",
+      "items": {
+        "$ref": "#/$defs/FileConstantBinding"
+      },
+      "minItems": 1,
+      "title": "File Constant Bindings",
+      "type": "array"
+    },
+    "io_contract": {
+      "$ref": "#/$defs/IoContract",
+      "description": "Input and output tensor contract for the delegate."
+    },
+    "state": {
+      "$ref": "#/$defs/StateContract",
+      "description": "Persistent runtime state contract for the delegate."
+    }
+  },
+  "required": [
+    "runtime_protocol",
+    "method",
+    "delegate_index",
+    "role",
+    "acl_soc_name",
+    "model",
+    "weight_groups",
+    "file_constant_bindings",
+    "io_contract",
+    "state"
+  ],
+  "title": "Manifest",
+  "type": "object",
+  "if": {
+    "required": [
+      "decoding"
+    ]
+  },
+  "then": {
+    "properties": {
+      "runtime_protocol": {
+        "properties": {
+          "artifact_abi": {
+            "const": 2
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "runtime_protocol": {
+        "properties": {
+          "artifact_abi": {
+            "const": 1
+          }
+        }
+      }
+    }
+  }
+}

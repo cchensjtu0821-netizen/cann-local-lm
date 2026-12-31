@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "本地AI模型管理(尝鲜版) · 本地模型运行与接入"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "在本机运行本地模型，对话并接入其他应用"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "本地AI模型管理(尝鲜版)"
+    }
+  ]
+}

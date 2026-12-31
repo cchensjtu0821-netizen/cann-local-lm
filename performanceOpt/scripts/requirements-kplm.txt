@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.9.0+cpu
+torch-npu==2.9.0.post9
+numpy==1.26.4
+onnx==1.17.0
+onnxruntime==1.21.1
+safetensors==0.8.0
+protobuf==3.20.3
+attrs
+decorator
+psutil
+PyYAML
+scipy==1.13.1
+absl-py
